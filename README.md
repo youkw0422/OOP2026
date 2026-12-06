@@ -406,3 +406,211 @@ public class hw6 {
 }
 ```
 ![Alt homework11](./images/homework14.jpg)
+### C2048
+```Java
+import java.util.Random;
+
+public class C2048 {
+    int value[][] = new int[4][4];
+    Random random = new Random();
+
+    C2048() {
+        init();
+    }
+
+    void init() {
+        addNewNumber();
+        addNewNumber();
+    }
+
+    void addNewNumber() {
+        int r;
+        do {
+            r = random.nextInt(4);
+        } while (value[r][r] != 0);
+        value[r][r] = (random.nextInt(2) + 1) * 2;
+    }
+
+    void shownumber() {
+        int r;
+        do {
+            r = random.nextInt(4);
+        } while (value[r][r] != 0);
+        value[r][r] = (random.nextInt(2) + 1) * 2;
+        System.out.println();
+    }
+
+    void update() {
+    }
+
+    void left() {
+        for (int i = 0; i < 4; i++) {
+            int index = 0;
+            for (int j = 0; j < 4; j++) {
+                if (value[i][j] != 0) {
+                    value[i][index++] = value[i][j]; // index 후치 증가 후 밑에 코드로 다 0 채우기
+                }
+            }
+            while (index < 4) {
+                value[i][index++] = 0;
+            }
+            for (int j = 0; j < 3; j++) {
+                if (value[i][j] == value[i][j + 1]) {
+                    value[i][j] *= 2;
+                    value[i][j + 1] = 0;
+                }
+            }
+            index = 0;
+            for (int j = 0; j < 4; j++) {
+                if (value[i][j] != 0) {
+                    value[i][index++] = value[i][j];
+                }
+            }
+            while (index < 4) {
+                value[i][index++] = 0;
+            }
+        }
+        shownumber();
+        display();
+    }
+
+    void right() {
+        for (int i = 0; i < 4; i++) {
+            int index = 3;
+            for (int j = 3; j >= 0; j--) {
+                if (value[i][j] != 0) {
+                    value[i][index--] = value[i][j];
+                }
+            }
+            while (index >= 0) {
+                value[i][index--] = 0;
+            }
+            for (int j = 3; j > 0; j--) {
+                if (value[i][j] == value[i][j - 1]) {
+                    value[i][j] *= 2;
+                    value[i][j - 1] = 0;
+                }
+            }
+            index = 3;
+            for (int j = 3; j >= 0; j--) {
+                if (value[i][j] != 0) {
+                    value[i][index--] = value[i][j];
+                }
+            }
+            while (index >= 0) {
+                value[i][index--] = 0;
+            }
+        }
+        shownumber();
+        display();
+    }
+
+    void up() {
+        for (int j = 0; j < 4; j++) {
+            int index = 0;
+            for (int i = 0; i < 4; i++) {
+                if (value[i][j] != 0) {
+                    value[index++][j] = value[i][j];
+                }
+            }
+            while (index < 4) {
+                value[index++][j] = 0;
+            }
+            for (int i = 0; i < 3; i++) {
+                if (value[i][j] == value[i + 1][j]) {
+                    value[i][j] *= 2;
+                    value[i + 1][j] = 0;
+                }
+            }
+            index = 0;
+            for (int i = 0; i < 4; i++) {
+                if (value[i][j] != 0) {
+                    value[index++][j] = value[i][j];
+                }
+            }
+            while (index < 4) {
+                value[index++][j] = 0;
+            }
+        }
+        shownumber();
+        display();
+    }
+
+    void down() {
+        for (int j = 0; j < 4; j++) {
+            int index = 3;
+            for (int i = 3; i >= 0; i--) {
+                if (value[i][j] != 0) {
+                    value[index--][j] = value[i][j];
+                }
+            }
+            while (index >= 0) {
+                value[index--][j] = 0;
+            }
+            for (int i = 3; i > 0; i--) {
+                if (value[i][j] == value[i - 1][j]) {
+                    value[i][j] *= 2;
+                    value[i - 1][j] = 0;
+                }
+            }
+            index = 3;
+            for (int i = 3; i >= 0; i--) {
+                if (value[i][j] != 0) {
+                    value[index--][j] = value[i][j];
+                }
+            }
+            while (index >= 0) {
+                value[index--][j] = 0;
+            }
+        }
+        shownumber();
+        display();
+    }
+
+    void display() {
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                System.out.printf("%4d", value[i][j]);
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+}
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class C2048Player {
+    public static void main(String[] args) {
+        boolean flag = true;
+        C2048 obj = new C2048();
+        InputStreamReader reader = new InputStreamReader(System.in);
+        obj.display();
+
+        while (flag) {
+            try {
+                char ch = (char) reader.read();
+                if (ch == '1') {
+                    obj.left();
+                } else if (ch == '2') {
+                    obj.right();
+                } else if (ch == '3') {
+                    obj.up();
+                } else if (ch == '4') {
+                    obj.down();
+                } else if (ch == '.') {
+                    flag = false;
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        obj.left();
+        obj.right();
+        obj.up();
+        obj.down();
+    }
+}
+```
+![Alt homework11](./images/2048.jpg)
