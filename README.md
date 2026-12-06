@@ -613,4 +613,4 @@ public class C2048Player {
     }
 }
 ```
-![Alt homework11](./images/2048.jpg)
+![Alt homework11](./images/C2048.jpg)
